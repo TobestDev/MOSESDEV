@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOSESDEV - Blockchain Developer & ICO Expert</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00d4ff;
+            --secondary-color: #7c3aed;
+            --accent-color: #f59e0b;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            perspective: 1000px;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            transform: translateZ(0);
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px rgba(0, 212, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.8)); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section with 3D Effects */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 2rem;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.1) 0%, transparent 50%);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            z-index: 2;
+            transform-style: preserve-3d;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: float3D 6s ease-in-out infinite;
+            transform: translateZ(50px);
+        }
+
+        @keyframes float3D {
+            0%, 100% { transform: translateZ(50px) rotateY(0deg); }
+            25% { transform: translateZ(80px) rotateY(5deg); }
+            50% { transform: translateZ(50px) rotateY(0deg); }
+            75% { transform: translateZ(80px) rotateY(-5deg); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+            transform: translateZ(30px);
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+            transform: translateZ(20px);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s;
+            animation-fill-mode: both;
+            transform: translateZ(40px);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-3);
+            color: white;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+            transform: translateZ(10px);
+        }
+
+        .btn-primary:hover {
+            transform: translateZ(20px) translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            transform: translateZ(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+            transform: translateZ(20px) translateY(-2px);
+        }
+
+        /* 3D Floating Elements */
+        .floating-3d {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            transform-style: preserve-3d;
+        }
+
+        .coin-3d {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            transform-style: preserve-3d;
+            animation: rotate3D 20s infinite linear;
+        }
+
+        @keyframes rotate3D {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        .coin-face {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .coin-face:nth-child(1) { transform: translateZ(40px); }
+        .coin-face:nth-child(2) { transform: rotateY(180deg) translateZ(40px); }
+        .coin-face:nth-child(3) { transform: rotateY(90deg) translateZ(40px); }
+        .coin-face:nth-child(4) { transform: rotateY(-90deg) translateZ(40px); }
+        .coin-face:nth-child(5) { transform: rotateX(90deg) translateZ(40px); }
+        .coin-face:nth-child(6) { transform: rotateX(-90deg) translateZ(40px); }
+
+        .nft-card {
+            position: absolute;
+            width: 100px;
+            height: 120px;
+            background: var(--gradient-2);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+            transform-style: preserve-3d;
+            animation: floatNFT 15s infinite ease-in-out;
+        }
+
+        @keyframes floatNFT {
+            0%, 100% { transform: translate3d(0, 0, 0) rotateY(0deg); }
+            33% { transform: translate3d(30px, -30px, 50px) rotateY(120deg); }
+            66% { transform: translate3d(-30px, 30px, 50px) rotateY(240deg); }
+        }
+
+        .nft-card::before {
+            content: 'NFT';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 2rem;
+            background: var(--card-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transform: translateZ(50px);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            transform-style: preserve-3d;
+            animation: fadeInLeft 1s ease;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .about-image:hover img {
+            transform: translateZ(50px) rotateY(10deg);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4);
+        }
+
+        .about-text {
+            animation: fadeInRight 1s ease;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .stat-item:hover {
+            transform: translateZ(20px) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Skills Section with 3D Cards */
+        .skills {
+            padding: 5rem 2rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: rotateY(10deg) translateZ(30px);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .skill-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            transform: translateZ(20px);
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            transform: translateZ(15px);
+        }
+
+        .skill-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            transform: translateZ(10px);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            transform: translateZ(5px);
+        }
+
+        .tag {
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+            transform: translateZ(5px);
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 5rem 2rem;
+            background: var(--card-bg);
+        }
+
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            transform-style: preserve-3d;
+        }
+
+        .filter-btn:hover {
+            transform: translateZ(10px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--dark-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+        }
+
+        .project-card:hover {
+            transform: rotateX(5deg) rotateY(5deg) translateZ(30px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .project-image {
+            height: 200px;
+            background: var(--gradient-1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-category {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-stat {
+            text-align: center;
+        }
+
+        .project-stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .project-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .project-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            gap: 1rem;
+            transform: translateZ(10px);
+        }
+
+        /* Token Listing Section */
+        .token-listing {
+            padding: 5rem 2rem;
+        }
+
+        .listing-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .feature-card:hover {
+            transform: translateZ(30px) rotateY(10deg);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--gradient-3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: translateZ(20px) rotateY(360deg);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 2rem;
+            background: var(--card-bg);
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-method {
+            padding: 2rem;
+            background: var(--dark-bg);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+            text-decoration: none;
+            color: var(--text-primary);
+            transform-style: preserve-3d;
+        }
+
+        .contact-method:hover {
+            transform: translateZ(30px) rotateX(10deg);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover .contact-icon {
+            transform: translateZ(20px) scale(1.1);
+        }
+
+        .contact-method h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-method p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            text-align: center;
+            background: var(--dark-bg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+            transform: translateZ(20px) rotateY(180deg);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .skills-grid,
+            .projects-grid,
+            .listing-features,
+            .contact-methods {
+                grid-template-columns: 1fr;
+            }
+
+            /* Disable 3D effects on mobile for performance */
+            .skill-card:hover,
+            .project-card:hover,
+            .feature-card:hover,
+            .contact-method:hover {
+                transform: none;
+            }
+
+            .coin-3d,
+            .nft-card {
+                display: none;
+            }
+        }
+
+        /* Performance Optimizations */
+        .will-change {
+            will-change: transform, opacity;
+        }
+
+        /* Loading Animation - Faster */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(0, 212, 255, 0.3);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Faster Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p>Loading MOSESDEV...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">MOSESDEV</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#token-listing">Token Listing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Elements -->
+    <section class="hero" id="home">
+        <div class="floating-3d">
+            <!-- 3D Rotating Coin -->
+            <div class="coin-3d" style="top: 20%; left: 10%;">
+                <div class="coin-face"><i class="fab fa-bitcoin"></i></div>
+                <div class="coin-face"><i class="fab fa-ethereum"></i></div>
+                <div class="coin-face"><i class="fas fa-coins"></i></div>
+                <div class="coin-face"><i class="fas fa-gem"></i></div>
+                <div class="coin-face"><i class="fas fa-chart-line"></i></div>
+                <div class="coin-face"><i class="fas fa-shield-alt"></i></div>
+            </div>
+            
+            <!-- NFT Card -->
+            <div class="nft-card" style="top: 60%; right: 15%;"></div>
+            
+            <!-- Another Coin -->
+            <div class="coin-3d" style="bottom: 20%; left: 20%; animation-delay: -5s;">
+                <div class="coin-face"><i class="fas fa-cube"></i></div>
+                <div class="coin-face"><i class="fas fa-palette"></i></div>
+                <div class="coin-face"><i class="fas fa-image"></i></div>
+                <div class="coin-face"><i class="fas fa-paint-brush"></i></div>
+                <div class="coin-face"><i class="fas fa-certificate"></i></div>
+                <div class="coin-face"><i class="fas fa-award"></i></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <h1>Tobi Moses Onaolapo</h1>
+            <p class="hero-subtitle">Blockchain Architect & NFT Innovator</p>
+            <p class="hero-description">
+                Pioneering the future of decentralized finance with cutting-edge smart contracts, 
+                revolutionary NFT platforms, and successful token launches.
+            </p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary will-change">
+                    <i class="fas fa-rocket"></i> Explore Portfolio
+                </a>
+                <a href="#contact" class="btn btn-secondary will-change">
+                    <i class="fas fa-envelope"></i> Connect With Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Moses</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://picsum.photos/seed/tobi-moses/400/400" alt="Tobi Moses Onaolapo" loading="lazy">
+                </div>
+                <div class="about-text">
+                    <h3>Blockchain Visionary & NFT Pioneer</h3>
+                    <p>
+                        As Tobi Moses Onaolapo, I bring over 5 years of specialized experience in blockchain 
+                        development, with a passion for creating transformative decentralized solutions. 
+                        My expertise spans from complex smart contract architecture to innovative NFT marketplaces.
+                    </p>
+                    <p>
+                        I've successfully launched 50+ blockchain projects, raising over $100M through ICOs 
+                        and IDOs. My work focuses on security, scalability, and user experience in the 
+                        rapidly evolving Web3 landscape.
+                    </p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Projects Delivered</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">$100M+</div>
+                            <div class="stat-label">Capital Raised</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-label">Exchange Listings</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Core Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card will-change">
+                    <div class="skill-icon"><i class="fas fa-code"></i></div>
+                    <h3>Smart Contract Mastery</h3>
+                    <p>
+                        Expert in Solidity, Rust, and Vyper for creating secure, efficient smart contracts 
+                        across multiple blockchain ecosystems.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="tag">Solidity</span>
+                        <span class="tag">Ethereum</span>
+                        <span class="tag">BSC</span>
+                        <span class="tag">Polygon</span>
+                    </div>
+                </div>
+                <div class="skill-card will-change">
+                    <div class="skill-icon"><i class="fas fa-cube"></i></div>
+                    <h3>NFT Development</h3>
+                    <p>
+                        Creating innovative NFT platforms, marketplaces, and collections with advanced 
+                        features like royalties, staking, and gamification.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="tag">ERC-721</span>
+                        <span class="tag">ERC-1155</span>
+                        <span class="tag">Marketplace</span>
+                        <span class="tag">Metadata</span>
+                    </div>
+                </div>
+                <div class="skill-card will-change">
+                    <div class="skill-icon"><i class="fas fa-coins"></i></div>
+                    <h3>Token Engineering</h3>
+                    <p>
+                        Designing and implementing advanced tokenomics with features like deflationary 
+                        mechanisms, reflections, and governance systems.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="tag">ERC-20</span>
+                        <span class="tag">BEP-20</span>
+                        <span class="tag">Tokenomics</span>
+                        <span class="tag">Governance</span>
+                    </div>
+                </div>
+                <div class="skill-card will-change">
+                    <div class="skill-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>ICO/IDO Launchpad</h3>
+                    <p>
+                        Complete launch solutions including smart contracts, vesting schedules, 
+                        KYC integration, and automated token distribution.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="tag">Launchpad</span>
+                        <span class="tag">Vesting</span>
+                        <span class="tag">KYC</span>
+                        <span class="tag">Distribution</span>
+                    </div>
+                </div>
+                <div class="skill-card will-change">
+                    <div class="skill-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Exchange Integration</h3>
+                    <p>
+                        Seamless exchange listing services with liquidity provision, market making, 
+                        and post-listing support for sustained growth.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="tag">CEX</span>
+                        <span class="tag">DEX</span>
+                        <span class="tag">Liquidity</span>
+                        <span class="tag">Market Making</span>
+                    </div>
+                </div>
+                <div class="skill-card will-change">
+                    <div class="skill-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Security Architecture</h3>
+                    <p>
+                        Comprehensive security audits and penetration testing to ensure your project 
+                        is protected against vulnerabilities and attacks.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="tag">Audit</span>
+                        <span class="tag">Penetration</span>
+                        <span class="tag">Security</span>
+                        <span class="tag">Compliance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="ico">ICO/IDO</button>
+                <button class="filter-btn" data-filter="nft">NFT Platforms</button>
+                <button class="filter-btn" data-filter="defi">DeFi Solutions</button>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card will-change" data-category="ico">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/moses-ico1/400/200" alt="CryptoLaunch Pro" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">MetaLaunch Pro</h3>
+                        <p class="project-category">Multi-Chain Launchpad</p>
+                        <p class="project-description">
+                            Revolutionary launchpad supporting multiple blockchains with automated 
+                            vesting, KYC, and token distribution systems.
+                        </p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">$35M</div>
+                                <div class="project-stat-label">Raised</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">18K</div>
+                                <div class="project-stat-label">Investors</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">7</div>
+                                <div class="project-stat-label">Chains</div>
+                            </div>
+                        </div>
+                        <a href="#" class="project-link">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="project-card will-change" data-category="nft">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/moses-nft1/400/200" alt="NFT Marketplace" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">ArtChain NFT</h3>
+                        <p class="project-category">NFT Marketplace</p>
+                        <p class="project-description">
+                            Next-generation NFT marketplace with fractional ownership, royalties, 
+                            and cross-chain compatibility for digital artists.
+                        </p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">50K</div>
+                                <div class="project-stat-label">NFTs Minted</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">$15M</div>
+                                <div class="project-stat-label">Volume</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">12K</div>
+                                <div class="project-stat-label">Artists</div>
+                            </div>
+                        </div>
+                        <a href="#" class="project-link">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="project-card will-change" data-category="defi">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/moses-defi1/400/200" alt="DeFi Protocol" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">YieldMax Protocol</h3>
+                        <p class="project-category">DeFi Yield Aggregator</p>
+                        <p class="project-description">
+                            Advanced yield farming protocol with auto-compounding, strategy optimization, 
+                            and risk management features.
+                        </p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">$120M</div>
+                                <div class="project-stat-label">TVL</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">45K</div>
+                                <div class="project-stat-label">Users</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">25%</div>
+                                <div class="project-stat-label">APY Avg</div>
+                            </div>
+                        </div>
+                        <a href="#" class="project-link">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="project-card will-change" data-category="nft">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/moses-nft2/400/200" alt="Gaming NFT" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">GameFi Universe</h3>
+                        <p class="project-category">Gaming NFT Platform</p>
+                        <p class="project-description">
+                            Play-to-earn gaming ecosystem with NFT assets, staking mechanisms, 
+                            and interoperable game items.
+                        </p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">100K</div>
+                                <div class="project-stat-label">NFT Assets</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">30K</div>
+                                <div class="project-stat-label">Players</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">5</div>
+                                <div class="project-stat-label">Games</div>
+                            </div>
+                        </div>
+                        <a href="#" class="project-link">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="project-card will-change" data-category="ico">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/moses-ico2/400/200" alt="IDO Platform" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">LaunchVerse IDO</h3>
+                        <p class="project-category">Decentralized Launchpad</p>
+                        <p class="project-description">
+                            Community-driven IDO platform with tiered allocation, governance voting, 
+                            and project vetting mechanisms.
+                        </p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">$28M</div>
+                                <div class="project-stat-label">Raised</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">15K</div>
+                                <div class="project-stat-label">Participants</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">20</div>
+                                <div class="project-stat-label">Projects</div>
+                            </div>
+                        </div>
+                        <a href="#" class="project-link">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="project-card will-change" data-category="defi">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/moses-defi2/400/200" alt="Lending Protocol" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">LendChain Pro</h3>
+                        <p class="project-category">Cross-Chain Lending</p>
+                        <p class="project-description">
+                            Next-gen lending protocol supporting cross-chain collateralization with 
+                            dynamic interest rates and flash loans.
+                        </p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">$85M</div>
+                                <div class="project-stat-label">Borrowed</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">22K</div>
+                                <div class="project-stat-label">Users</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">15</div>
+                                <div class="project-stat-label">Assets</div>
+                            </div>
+                        </div>
+                        <a href="#" class="project-link">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Token Listing Section -->
+    <section class="token-listing" id="token-listing">
+        <div class="container">
+            <h2 class="section-title">Token Listing Excellence</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: var(--text-secondary); max-width: 800px; margin: 0 auto 3rem;">
+                Elevate your token's visibility with our comprehensive listing services. From application 
+                to post-listing support, we ensure your project reaches its full potential.
+            </p>
+            <div class="listing-features">
+                <div class="feature-card will-change">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Strategic Applications</h3>
+                    <p>
+                        Expert preparation and submission of exchange applications tailored to 
+                        highlight your project's unique value proposition.
+                    </p>
+                </div>
+                <div class="feature-card will-change">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Compliance Excellence</h3>
+                    <p>
+                        Full KYC/AML services ensuring your project meets all regulatory requirements 
+                        for smooth exchange integration.
+                    </p>
+                </div>
+                <div class="feature-card will-change">
+                    <div class="feature-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Liquidity Mastery</h3>
+                    <p>
+                        Strategic liquidity provision and market making to ensure healthy trading 
+                        volumes and price stability.
+                    </p>
+                </div>
+                <div class="feature-card will-change">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Market Making</h3>
+                    <p>
+                        Professional market making services with advanced algorithms for optimal 
+                        spread management and depth.
+                    </p>
+                </div>
+                <div class="feature-card will-change">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Launch Promotion</h3>
+                    <p>
+                        Comprehensive marketing campaigns to maximize visibility and trading activity 
+                        during and after listing.
+                    </p>
+                </div>
+                <div class="feature-card will-change">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Ongoing Partnership</h3>
+                    <p>
+                        Continuous post-listing support including community management and exchange 
+                        relationship maintenance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Let's Build Together</h2>
+            <div class="contact-content">
+                <p class="contact-description">
+                    Ready to transform your blockchain vision into reality? Connect with Tobi Moses 
+                    Onaolapo for expert guidance and development services.
+                </p>
+                <div class="contact-methods">
+                    <a href="mailto:tobi@mosesdev.com" class="contact-method will-change">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <h3>Email</h3>
+                        <p>tobi@mosesdev.com</p>
+                    </a>
+                    <a href="https://t.me/mosesdev" class="contact-method will-change">
+                        <div class="contact-icon"><i class="fab fa-telegram"></i></div>
+                        <h3>Telegram</h3>
+                        <p>@mosesdev</p>
+                    </a>
+                    <a href="https://discord.gg/mosesdev" class="contact-method will-change">
+                        <div class="contact-icon"><i class="fab fa-discord"></i></div>
+                        <h3>Discord</h3>
+                        <p>Join Our Community</p>
+                    </a>
+                    <a href="https://linkedin.com/in/tobimoses" class="contact-method will-change">
+                        <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+                        <h3>LinkedIn</h3>
+                        <p>Tobi Moses Onaolapo</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-medium"></i></a>
+            <a href="#"><i class="fab fa-reddit"></i></a>
+        </div>
+        <p>&copy; 2024 MOSESDEV - Tobi Moses Onaolapo | Pioneering Blockchain Innovation</p>
+    </footer>
+
+    <script>
+        // Faster loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Project filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // 3D Mouse Effect
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.skill-card, .project-card, .feature-card, .contact-method');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const cardX = rect.left + rect.width / 2;
+                const cardY = rect.top + rect.height / 2;
+                const angleX = (e.clientY - cardY) * 0.01;
+                const angleY = (e.clientX - cardX) * -0.01;
+
+                if (e.clientX >= rect.left && e.clientX <= rect.right && 
+                    e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                    card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) translateZ(20px)`;
+                }
+            });
+        });
+
+        // Reset transforms on mouse leave
+        document.addEventListener('mouseleave', () => {
+            const cards = document.querySelectorAll('.skill-card, .project-card, .feature-card, .contact-method');
+            cards.forEach(card => {
+                card.style.transform = '';
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            function updateCounter() {
+                start += increment;
+                if (start < target) {
+                    element.textContent = Math.floor(start) + (element.textContent.includes('+') ? '+' : '');
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target + (element.textContent.includes('+') ? '+' : '');
+                }
+            }
+            
+            updateCounter();
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsSection = document.querySelector('.stats');
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const target = parseInt(stat.textContent);
+                        animateCounter(stat, target);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Add performance optimization
+        if ('IntersectionObserver' in window) {
+            const imgObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy');
+                        imgObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+                imgObserver.observe(img);
+            });
+        }
+    </script>
+</body>
+</html>
